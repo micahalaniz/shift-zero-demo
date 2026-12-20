@@ -1,5 +1,7 @@
 # Shift Zero
 
+[Watch the 36-second walkthrough](https://micahalaniz.github.io/shift-zero-demo/walkthrough.mp4) · Simulated case with synthetic narration and open captions
+
 [Play the three cases](https://micahalaniz.github.io/shift-zero-demo/) · No account or installation required
 
 A rack reads 96°F. The customer asks if they need more cooling. What would you check before answering?
