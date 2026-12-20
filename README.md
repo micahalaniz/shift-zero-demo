@@ -19,3 +19,5 @@ For a remote technical support or technical sales interview, try giving a 30-sec
 Open index.html in a modern browser. The rack view uses Canvas, the cases live in cases.js and the interface runs in plain JavaScript. No backend or live equipment connection.
 
 This is an independent portfolio simulation. All readings and cases are fictional. The score reflects choices in these scenarios only. Follow approved site procedures for real equipment.
+
+Open **Brief the customer** and **Who verifies the fix?** after each case to compare a field handoff, a customer update, a discovery question and the evidence needed to close the issue.

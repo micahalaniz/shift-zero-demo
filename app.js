@@ -34,7 +34,7 @@ function step(){
  let a=$('action'),s=state[current],c=cases[current],n=s.picks.length;
  if(n===2){
  let next=state.findIndex(v=>v.picks.length<2);
- a.innerHTML='<div class="eyebrow">CASE REVIEW &nbsp; / &nbsp; '+score(current)+' OF 2</div><h3>'+c.lesson+'</h3>'+c.key.map((k,i)=>'<div class="'+(s.picks[i]===k?'ok':'bad')+'">'+(s.picks[i]===k?'✓ ':'Review · ')+(i?'Customer response':'Diagnosis')+'</div><p>'+c.why[i]+'</p>').join('')+'<div class="meta">EXAMPLE HANDOFF</div><p class="note">'+c.brief+'</p>';
+ a.innerHTML='<div class="eyebrow">CASE REVIEW &nbsp; / &nbsp; '+score(current)+' OF 2</div><h3>'+c.lesson+'</h3>'+c.key.map((k,i)=>'<div class="'+(s.picks[i]===k?'ok':'bad')+'">'+(s.picks[i]===k?'✓ ':'Review · ')+(i?'Customer response':'Diagnosis')+'</div><p>'+c.why[i]+'</p>').join('')+'<div class="meta">FIELD HANDOFF</div><p class="note">'+c.brief+'</p><details><summary>Brief the customer</summary><p>'+c.customer+'</p><div class="meta">DISCOVERY QUESTION</div><p>'+c.discovery+'</p></details><details><summary>Who verifies the fix?</summary><p>'+c.verify+'</p></details>';
  a.append(btn(next<0?'See my results →':'Next case →',()=>next<0?results():openCase(next),'primary'));return
  }
  a.innerHTML='<div class="eyebrow">'+(n?'02   /   CUSTOMER CONVERSATION':'01   /   REMOTE DIAGNOSIS')+'</div><h3>'+c.q[n]+'</h3>';
@@ -48,7 +48,7 @@ function results(){
  $('tools').append(btn('Copy challenge',async()=>{let t='I scored '+total+'/6 on Shift Zero. One rack reads 96°F. What would you tell the customer? https://micahalaniz.github.io/shift-zero-demo/';try{await navigator.clipboard.writeText(t);$('feedback').textContent='Copied. Share it with a teammate.'}catch{$('feedback').textContent=t}},'primary'),btn('Download review',download),btn('Play again',restart));window.scrollTo(0,0)
 }
 function download(){
- let t='SHIFT ZERO  /  FICTIONAL PRACTICE CASES\n\n'+cases.map((c,i)=>c.name+'   '+score(i)+'/2\n'+c.q.map((q,j)=>q+'\nYour choice — '+c.answers[j][state[i].picks[j]]+'\nBest match — '+c.answers[j][c.key[j]]+'\n'+c.why[j]).join('\n\n')+'\n\nSample handoff\n'+c.brief).join('\n\n---\n\n');
+ let t='SHIFT ZERO  /  FICTIONAL PRACTICE CASES\n\n'+cases.map((c,i)=>c.name+'   '+score(i)+'/2\n'+c.q.map((q,j)=>q+'\nYour choice — '+c.answers[j][state[i].picks[j]]+'\nBest match — '+c.answers[j][c.key[j]]+'\n'+c.why[j]).join('\n\n')+'\n\nSample handoff\n'+c.brief+'\n\nCustomer update\n'+c.customer+'\n\nDiscovery question\n'+c.discovery+'\n\nVerification\n'+c.verify).join('\n\n---\n\n');
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='Shift-Zero-review.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
 function restart(){state=cases.map(fresh);openCase(0)}

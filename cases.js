@@ -14,6 +14,7 @@ const cases=[
  ],key:[1,0],
  why:['The duplicate source and the independent inlet readings point to a mapping error. A disagreement alone would not identify its cause.','A capacity decision needs trustworthy inlet and load data. Reconcile the labels first, then reassess the need.'],
  brief:'A04 reports 96°F, but the three inlet checks are 73–74°F. Both dashboard labels use AI-8. Please verify AI-7 against the point list and compare time-aligned readings before we discuss capacity.',
+ customer:'The display appears to be showing exhaust air where we expect intake air. We’ll ask the site team to verify both readings before discussing more equipment.', discovery:'What changes in rack load are you planning, and when?', verify:'Controls team • Confirm separate sources and compare fresh readings against independent checks within site tolerances. Reopen the thermal investigation if inlet readings remain high.',
  lesson:'Two labels can still be one measurement.'
 },
 {
@@ -31,6 +32,7 @@ const cases=[
  ],key:[2,1],
  why:['Three independent checks agree. The speed mismatch with steady load makes local air delivery the strongest lead, though it does not prove a motor failure.','The customer needs an accurate impact statement and a prompt escalation. A replacement quote is premature until the site team isolates the fault.'],
  brief:'B04–B06 show a confirmed inlet rise to 85–87°F. Unit 2 speed feedback fell while command stayed high. Escalate per site procedure and have the authorized team verify airflow, speed feedback and drive status.',
+ customer:'Three racks are warming up. We’re escalating now. The fan response needs checking before we can say whether a replacement would help.', discovery:'What redundancy is available during the investigation, and who owns the next status update?', verify:'Site operations • Verify airflow and speed independently. Confirm stable inlet trends within site criteria and document the cause of the mismatch before closure.',
  lesson:'A room average can hide a local problem.'
 },
 {
@@ -48,6 +50,7 @@ const cases=[
  ],key:[0,2],
  why:['The last timestamps and missed gateway check-ins point to a shared telemetry gap. The data cannot establish a cooling failure or a healthy row.','One independent reading covers only one location. Explain what remains unknown and how the team will confirm recovery.'],
  brief:'Row A stopped reporting at 21:44. A06 was independently checked at 74°F at 21:50. Current conditions at seven racks remain unconfirmed. Request local checks, investigate the shared data path and confirm updates resume at all eight points.',
+ customer:'We have one current reading and seven unknowns. The site team needs to verify those racks while we trace the missing updates.', discovery:'Which monitoring gaps affect your operations most, and how soon must missing data be flagged?', verify:'Monitoring team • Verify all eight timestamps advance across consecutive polling intervals. Compare fresh values with field checks and confirm stale-data alerts work.',
  lesson:'A timestamp is part of the reading.'
 }];
 function readings(index,t){
