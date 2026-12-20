@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071118">
+<title>Shift Zero · Data center troubleshooting challenge</title>
+<meta name="description" content="Three simulated data center cases. Read the signals, make a call and brief the customer. Practice remote support and technical sales.">
+<meta property="og:title" content="One rack reads 96°F. What would you tell the customer?"><meta property="og:description" content="Shift Zero · Three data center cases for remote support and technical sales."><meta property="og:image" content="https://micahalaniz.github.io/shift-zero-demo/preview.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://micahalaniz.github.io/shift-zero-demo/">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap bar"><a href="./" class="logo" aria-label="Shift Zero home"><svg width="38" height="34" viewBox="0 0 38 34" fill="none" aria-hidden="true"><path d="M10 3H35L30 10H15L8 24H0Z" fill="#63ffda"/><path d="M28 31H3L8 24H23L30 10H38Z" fill="#31abda"/></svg>SHIFT <b>ZERO</b></a><span class="line"></span><span class="muted wide">Data center simulator</span><button id="guide">How to play</button><button id="reset">Restart</button></div></header>
+<main class="wrap">
+<nav aria-label="Cases" id="cases"></nav>
+<section id="board">
+<div class="intro"><div><div class="eyebrow" id="topic"></div><h1 id="title" tabindex="-1"></h1><p id="deck"></p></div><span class="badge">SIMULATED DATA</span></div>
+<div class="columns">
+<div class="left">
+<section class="visual box" aria-label="Simulated data hall"><div class="maphead"><span>HALL 04 &nbsp; / &nbsp; SIMULATION</span><span id="clock"></span></div>
+<canvas width="1000" height="580" id="floor" role="img"></canvas>
+<div class="legend"><span>Below 80°F</span><span>80°F and up</span><span>Stale</span><button id="motion" aria-label="Pause map animation">Pause</button></div>
+</section>
+<section class="trends box"><div class="row"><div class="pick"><label for="rack" class="sr">Inspect a rack</label><select id="rack"></select><span id="trendname"></span></div><strong id="temp"></strong></div><div id="chart"></div><label class="sr" for="time">Replay, minute from start</label><input type="range" id="time" min="0" max="10" step="1" value="10"><div class="row meta"><span id="start"></span><button id="play">▶ Replay 10 min</button><span id="end"></span></div></section>
+</div>
+<div class="right">
+<section class="evidence box"><div class="row"><h2>Evidence</h2><span class="meta" id="seen"></span></div><div id="clues"></div><p id="detail"></p></section>
+<section class="decision box" id="action" aria-live="polite"></section>
+</div>
+</div></section>
+<section id="finish" hidden></section>
+<footer><span>Fictional training exercise · Temperatures in °F</span><button id="about">Model & limits</button></footer>
+</main>
+<dialog id="help"><form method="dialog"><div id="helptext"></div><button class="primary">Got it</button></form></dialog>
+<script src="cases.js"></script><script src="floor.js"></script><script src="app.js"></script>
+</body></html>
